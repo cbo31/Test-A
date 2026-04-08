@@ -3,6 +3,7 @@ from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy
 import datetime
 import random
+import time
 
 app = Flask(__name__)
 CORS(app)
@@ -19,6 +20,16 @@ class BandwidthData(db.Model):
 
     def __repr__(self):
         return f'<Bandwidth {self.value}/>'
+    
+# Wait db be ready
+# for i in range(30):
+#     try:
+#         with app.app_context():
+#             db.create_all()
+#         break
+#     except:
+#         print(f"Tentative {i+1}/30...")
+#         time.sleep(2)
 
 @app.route("/time")
 def get_time():
