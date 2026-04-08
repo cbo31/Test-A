@@ -2,7 +2,7 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy
 import datetime
-import time
+import random
 
 app = Flask(__name__)
 CORS(app)
@@ -28,8 +28,13 @@ def get_time():
 
 @app.route("/bandwidth")
 def get_bandwidth():
-    data = BandwidthData.query.all()
-    return jsonify([{"id":d.id, "value": d.value} for d in data])
+    data = [random.randint(10,100) for _ in range(10)]
+    return jsonify(data)
+
+# @app.route("/bandwidth")
+# def get_bandwidth():
+#     data = BandwidthData.query.all()
+#     return jsonify([{"id":d.id, "value": d.value} for d in data])
 
 # Test value for Bandwidth
 @app.route("/init_bandwidth")
