@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function Time() {
   const [time, setTime] = useState("");
 
   useEffect( () => {
     const fetchTime = async () => {
       try {
-        const res = await fetch("http://192.168.81.130:5000/time");
+        const res = await fetch(`${API_URL}/time`);
         const data = await res.json();
         setTime(data.time);
       } catch (error) {
