@@ -13,7 +13,7 @@ function Time() {
         console.log("error :", error);
       }
     }
-    
+
     fetchTime();
   }, []);
 
